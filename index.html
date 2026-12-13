@@ -3,625 +3,470 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Christmas Adventure 3D</title>
+<title>CHRISTMAS ADVENTURE 3D</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;overflow:hidden;background:#071629;
- font-family:Arial,sans-serif;color:white
-}
-#game{width:100vw;height:100vh;display:block}
-#hud{
- position:absolute;top:15px;left:15px;
- display:flex;gap:12px;flex-wrap:wrap;
- z-index:2
-}
-.panel{
- background:#071b30dc;padding:12px 17px;
- border:1px solid #7ecfff;border-radius:12px;
- font-weight:bold
-}
-#title{
- position:absolute;top:15px;width:100%;
- text-align:center;pointer-events:none;
- font-size:clamp(20px,4vw,34px);
- color:#ffe58a;text-shadow:0 3px 12px #a34200
-}
-#menu{
- position:absolute;inset:0;background:#06172bdc;
- display:flex;align-items:center;justify-content:center;
- z-index:5;text-align:center;padding:20px
-}
-#menuBox{
- max-width:540px;background:#102e4c;
- padding:30px;border:2px solid #8adfff;
- border-radius:25px;box-shadow:0 0 50px #2189bb
-}
-h1{color:#ffe58a;font-size:clamp(28px,6vw,48px)}
-button{
- background:linear-gradient(135deg,#ed334d,#a8002d);
- color:white;border:0;border-radius:13px;
- padding:14px 24px;font-size:18px;
- font-weight:bold;cursor:pointer;margin:8px
-}
-button:hover{filter:brightness(1.2)}
-#hint{
- position:absolute;bottom:15px;left:0;right:0;
- text-align:center;color:white;
- text-shadow:0 2px 5px black;
- pointer-events:none;font-size:14px
-}
-#mobile{
- position:absolute;bottom:65px;left:12px;right:12px;
- display:none;justify-content:space-between;
- pointer-events:none
-}
-#mobile button{pointer-events:auto;opacity:.85}
-#message{
- position:absolute;top:100px;width:100%;
- text-align:center;color:#ffe58a;
- font-size:22px;font-weight:bold;
- pointer-events:none
-}
+body{margin:0;overflow:hidden;font-family:Arial,sans-serif;background:#101b25;color:white}
+canvas{display:block}
+#menu{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(#071522bb,#071522dd),radial-gradient(#47728b,#101b25)}
+.panel{padding:35px;max-width:550px;width:90%;background:#102b3bdc;border:1px solid #8cc9df66;border-radius:22px;box-shadow:0 15px 60px #0009}
+h1{font-size:clamp(30px,7vw,55px);margin:0 0 8px;color:#fff;text-shadow:0 3px 15px #8bdcff}
+.subtitle{color:#bcecff;letter-spacing:3px}
+button{background:#d52f3b;color:white;border:0;border-radius:12px;padding:14px 28px;font-size:18px;font-weight:bold;cursor:pointer;margin-top:18px}
+button:hover{background:#f04c58}
+#hud{position:fixed;inset:0;pointer-events:none;display:none}
+#top{position:absolute;top:15px;left:15px;background:#102b3bdc;padding:13px 17px;border-radius:12px;line-height:1.7}
+#help{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);background:#102b3bcc;padding:12px 18px;border-radius:12px;text-align:center;font-size:13px;white-space:nowrap}
+#message{position:absolute;top:100px;left:50%;transform:translateX(-50%);background:#102b3be8;padding:13px 22px;border-radius:12px;opacity:0;transition:opacity .3s}
+#cross{position:absolute;left:50%;top:50%;font-size:24px;transform:translate(-50%,-50%);color:white;text-shadow:0 1px 5px black}
+#credit{position:absolute;right:15px;top:15px;color:#d4edf5;font-size:12px}
 </style>
 </head>
 <body>
-
-<div id="title">🎄 CHRISTMAS ADVENTURE 3D 🎄</div>
-
-<div id="hud">
- <div class="panel">🎁 Ajándékok: <span id="score">0</span>/10</div>
- <div class="panel">⭐ Küldetés: Karácsony megmentése</div>
-</div>
-
-<div id="message"></div>
-<canvas id="game"></canvas>
-
-<div id="hint">
- WASD / nyilak: mozgás | SPACE: ugrás | Egér: kamera forgatása
-</div>
-
-<div id="mobile">
- <div>
-  <button id="left">⬅️</button>
-  <button id="right">➡️</button>
- </div>
- <div>
-  <button id="jump">⬆️ UGRÁS</button>
-  <button id="forward">⬆️</button>
-  <button id="back">⬇️</button>
- </div>
-</div>
-
 <div id="menu">
- <div id="menuBox">
-  <h1>🎅 CHRISTMAS ADVENTURE 3D</h1>
-  <p>Üdvözöl a varázslatos karácsonyi világ!</p>
-  <p>Gyűjts össze 10 ajándékot a havas faluban!</p>
-  <p>🌲 Fedezd fel a falut!</p>
-  <p>🎁 Találd meg az elrejtett ajándékokat!</p>
-  <p>⭐ Mentsd meg a karácsonyt!</p>
-  <button id="start">▶ JÁTÉK INDÍTÁSA</button>
-  <p style="font-size:12px;color:#b8d9ef">
-   Készítette: Christmas Game Studio
-  </p>
+ <div class="panel">
+  <div style="font-size:48px">🎄 ❄️ 🎁</div>
+  <h1>CHRISTMAS<br>ADVENTURE 3D</h1>
+  <div class="subtitle">CHRISTMAS GAME STUDIO</div>
+  <p>Fedezd fel a havas világot! Gyűjts nyersanyagokat, járd be az erdőt, és építsd fel a saját kis házadat!</p>
+  <button id="start">JÁTÉK INDÍTÁSA</button>
+  <p style="font-size:12px;color:#b9d5e0">WASD – mozgás · Egér – kamera · E – gyűjtés · B – építés</p>
  </div>
+</div>
+<div id="hud">
+ <div id="top">
+  🎄 <b>Karácsonyi kaland</b><br>
+  🪵 Fa: <span id="wood">0</span><br>
+  🪨 Kő: <span id="stone">0</span><br>
+  🎁 Ajándék: <span id="gifts">0</span><br>
+  <span id="quest">Küldetés: Keress ajándékokat!</span>
+ </div>
+ <div id="credit">Christmas Game Studio</div>
+ <div id="cross">+</div>
+ <div id="message"></div>
+ <div id="help">WASD: mozgás · SPACE: ugrás · E: gyűjtés · B: faház építése · Egér: körbenézés · ESC: egér feloldása</div>
 </div>
 
 <script type="module">
-import * as THREE from
-'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 
-const canvas=document.getElementById('game');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x9bc7df);
+scene.fog = new THREE.Fog(0x9bc7df, 35, 115);
 
-const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x102c4c);
-scene.fog=new THREE.Fog(0x9acde8,35,110);
-
-const camera=new THREE.PerspectiveCamera(
- 65,window.innerWidth/window.innerHeight,0.1,200
-);
-
-const renderer=new THREE.WebGLRenderer({
- canvas,antialias:true
-});
-renderer.setSize(window.innerWidth,window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+const camera = new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.1,250);
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.2;
+document.body.appendChild(renderer.domElement);
 
-// VILÁGÍTÁS
-scene.add(new THREE.HemisphereLight(0xbde4ff,0x405c48,2));
+scene.add(new THREE.HemisphereLight(0xd8efff,0x59644c,2));
 
-const sun=new THREE.DirectionalLight(0xffe6bc,3);
-sun.position.set(-20,35,20);
+const sun=new THREE.DirectionalLight(0xffedcf,2.4);
+sun.position.set(-25,45,20);
 sun.castShadow=true;
 sun.shadow.mapSize.set(2048,2048);
+sun.shadow.camera.left=-55;
+sun.shadow.camera.right=55;
+sun.shadow.camera.top=55;
+sun.shadow.camera.bottom=-55;
 scene.add(sun);
 
-// SEGÉD FÜGGVÉNYEK
-function material(color,roughness=.85){
- return new THREE.MeshStandardMaterial({
-  color,roughness
- });
+const mat=(color,roughness=1)=>new THREE.MeshStandardMaterial({color,roughness});
+const snow=mat(0xe9f3f5);
+const darkGreen=mat(0x174c39);
+const green=mat(0x24654b);
+const wood=mat(0x805032);
+const rockmat=mat(0x78838b);
+const gold=mat(0xffc94a,0.35);
+const red=mat(0xc52e39);
+const white=mat(0xffffff);
+
+function groundHeight(x,z){
+ return Math.sin(x*.055)*1.5+Math.cos(z*.06)*1.4+
+ Math.sin((x+z)*.035)*1.2;
 }
 
-function box(x,y,z,sx,sy,sz,color){
- const mesh=new THREE.Mesh(
-  new THREE.BoxGeometry(sx,sy,sz),material(color)
- );
- mesh.position.set(x,y,z);
- mesh.castShadow=true;
- mesh.receiveShadow=true;
- scene.add(mesh);
- return mesh;
+const terrainGeo=new THREE.PlaneGeometry(220,220,110,110);
+terrainGeo.rotateX(-Math.PI/2);
+const pos=terrainGeo.attributes.position;
+for(let i=0;i<pos.count;i++){
+ const x=pos.getX(i),z=pos.getZ(i);
+ pos.setY(i,groundHeight(x,z));
 }
+terrainGeo.computeVertexNormals();
+const terrain=new THREE.Mesh(terrainGeo,snow);
+terrain.receiveShadow=true;
+scene.add(terrain);
 
-// HÓBORÍTOTTA TALAJ
-const ground=new THREE.Mesh(
- new THREE.PlaneGeometry(180,180),
- material(0xe4f4ff)
-);
-ground.rotation.x=-Math.PI/2;
-ground.receiveShadow=true;
-scene.add(ground);
-
-// KÖZÉPSŐ ÚT
-box(0,.04,0,9,.08,110,0xc3dce9);
-
-// CSILLAGOK
-const starGeo=new THREE.BufferGeometry();
-const starPositions=[];
-for(let i=0;i<350;i++){
- starPositions.push(
-  (Math.random()-.5)*140,
-  12+Math.random()*40,
-  (Math.random()-.5)*140
- );
-}
-starGeo.setAttribute('position',
- new THREE.Float32BufferAttribute(starPositions,3));
-const stars=new THREE.Points(
- starGeo,new THREE.PointsMaterial({
-  color:0xffffff,size:.22
- })
-);
-scene.add(stars);
-
-// FENYŐFÁK
-function tree(x,z,size=1){
- const trunk=new THREE.Mesh(
-  new THREE.CylinderGeometry(.2*size,.3*size,1.3*size,8),
-  material(0x704526)
- );
- trunk.position.set(x,.65*size,z);
+function makeTree(x,z,scale=1){
+ const g=new THREE.Group();
+ const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.17*scale,.25*scale,2.2*scale,9),wood);
+ trunk.position.y=1.1*scale;
  trunk.castShadow=true;
- scene.add(trunk);
-
+ g.add(trunk);
  for(let i=0;i<3;i++){
-  const cone=new THREE.Mesh(
-   new THREE.ConeGeometry(
-    (2.1-i*.4)*size,2.5*size,9
-   ),
-   material(i%2?0x087044:0x075634)
-  );
-  cone.position.set(x,(2+i*1.1)*size,z);
+  const cone=new THREE.Mesh(new THREE.ConeGeometry((1.45-i*.22)*scale,2.7*scale,9),i===2?darkGreen:green);
+  cone.position.y=(2.1+i*.8)*scale;
   cone.castShadow=true;
-  scene.add(cone);
+  g.add(cone);
  }
- const star=new THREE.Mesh(
-  new THREE.SphereGeometry(.22*size,12,12),
-  new THREE.MeshStandardMaterial({
-   color:0xffdd52,emissive:0xffaa00,emissiveIntensity:1
-  })
- );
- star.position.set(x,5.4*size,z);
- scene.add(star);
-
- // Fények a fán
- for(let i=0;i<7;i++){
-  const light=new THREE.Mesh(
-   new THREE.SphereGeometry(.09*size,8,8),
-   new THREE.MeshStandardMaterial({
-    color:[0xff3333,0xffdd33,0x33bbff,0xffffff][i%4],
-    emissive:[0xff3333,0xffdd33,0x33bbff,0xffffff][i%4],
-    emissiveIntensity:.7
-   })
-  );
-  const a=i*2.4;
-  light.position.set(
-   x+Math.sin(a)*.8*size,
-   (2.1+(i%3)*.8)*size,
-   z+Math.cos(a)*.8*size
-  );
-  scene.add(light);
- }
+ const top=new THREE.Mesh(new THREE.SphereGeometry(.12*scale,10,8),gold);
+ top.position.y=5.1*scale;
+ g.add(top);
+ g.position.set(x,groundHeight(x,z),z);
+ scene.add(g);
+ return g;
 }
 
-// HÁZAK
-function house(x,z,color){
- box(x,1.5,z,6,3.2,5,color);
+function makeRock(x,z){
+ const r=new THREE.Mesh(new THREE.DodecahedronGeometry(.65+Math.random()*.5,1),rockmat);
+ r.position.set(x,groundHeight(x,z)+.35,z);
+ r.scale.y=.7;
+ r.rotation.set(Math.random(),Math.random(),Math.random());
+ r.castShadow=true;
+ r.userData.type='stone';
+ scene.add(r);
+ return r;
+}
 
- const roof=new THREE.Mesh(
-  new THREE.ConeGeometry(4.5,3.3,4),
-  material(0x762d32)
- );
- roof.position.set(x,4.7,z);
+function makeHouse(x,z){
+ const g=new THREE.Group();
+ const base=new THREE.Mesh(new THREE.BoxGeometry(7,4.2,6),mat(0x9b7255));
+ base.position.y=2.1;
+ base.castShadow=true;
+ base.receiveShadow=true;
+ g.add(base);
+ const roof=new THREE.Mesh(new THREE.ConeGeometry(5.2,3.2,4),mat(0x633e35));
+ roof.position.y=5.7;
  roof.rotation.y=Math.PI/4;
  roof.castShadow=true;
- scene.add(roof);
-
- // Hó a tetőn
- const snowRoof=box(x,5.85,z,5.9,.15,4.9,0xffffff);
-
- // Ajtó
- box(x,1,z+2.55,1.1,2,.15,0x502719);
-
- // Ablakok
- for(let side of [-1,1]){
-  const win=box(x+side*1.7,2,z+2.58,1.1,1.1,.12,0xffd66b);
-  win.material.emissive=new THREE.Color(0xffa52c);
-  win.material.emissiveIntensity=.45;
-  box(x+side*1.7,2,.0+z+2.67,.08,1.2,.1,0x683e22);
-  box(x+side*1.7,2.0,z+2.67,1.2,.08,.1,0x683e22);
+ g.add(roof);
+ const door=new THREE.Mesh(new THREE.BoxGeometry(1.15,2.2,.15),wood);
+ door.position.set(0,1.1,3.08);
+ g.add(door);
+ for(const xx of [-2,2]){
+  const win=new THREE.Mesh(new THREE.BoxGeometry(1.1,1.15,.12),gold);
+  win.position.set(xx,2.5,3.08);
+  g.add(win);
+  const cross=new THREE.Mesh(new THREE.BoxGeometry(.09,1.2,.1),wood);
+  cross.position.set(xx,2.5,3.16);
+  g.add(cross);
  }
+ const chimney=new THREE.Mesh(new THREE.BoxGeometry(.8,2,.8),mat(0x684d43));
+ chimney.position.set(1.9,6.1,-1.2);
+ g.add(chimney);
+ g.position.set(x,groundHeight(x,z),z);
+ scene.add(g);
+ return g;
 }
 
-// Falu
-for(let i=0;i<9;i++){
- tree(-9-Math.random()*12,-45+i*11,.8+Math.random()*.4);
- tree(9+Math.random()*12,-45+i*11,.8+Math.random()*.4);
+for(let i=0;i<95;i++){
+ let x=(Math.random()-.5)*170;
+ let z=(Math.random()-.5)*170;
+ if(Math.abs(x)<13&&Math.abs(z)<13)continue;
+ makeTree(x,z,.8+Math.random()*.65);
 }
-
-house(-13,-12,0x9a3947);
-house(14,-24,0x387e91);
-house(-15,8,0x9b713c);
-house(14,18,0x72528e);
-house(-16,32,0x397e62);
-
-// TOVÁBBI FÁK
-for(let i=0;i<45;i++){
- let x=(Math.random()-.5)*85;
- let z=(Math.random()-.5)*90;
- if(Math.abs(x)>8)tree(x,z,.6+Math.random()*.8);
+for(let i=0;i<26;i++){
+ let x=(Math.random()-.5)*150;
+ let z=(Math.random()-.5)*150;
+ makeRock(x,z);
 }
+makeHouse(-13,-12);
+makeHouse(14,-18);
+makeHouse(-22,15);
+makeHouse(25,20);
 
-// ÓRIÁSI KARÁCSONYFA
-tree(0,-35,2.2);
+// Fagyos tó
+const lake=new THREE.Mesh(
+ new THREE.CircleGeometry(11,48),
+ new THREE.MeshStandardMaterial({color:0x9ed6e7,roughness:.18,metalness:.2})
+);
+lake.rotation.x=-Math.PI/2;
+lake.position.set(25,groundHeight(25,35)+.12,35);
+scene.add(lake);
 
-// AJÁNDÉKOK
-const gifts=[];
-function makeGift(x,z){
- const group=new THREE.Group();
- const colors=[0xe72d4b,0x2488d2,0xf2bc36,0x39a86c];
- const c=colors[Math.floor(Math.random()*colors.length)];
-
- const body=new THREE.Mesh(
-  new THREE.BoxGeometry(1,1,1),
-  material(c,.4)
- );
- body.position.y=.6;
- body.castShadow=true;
- group.add(body);
-
- const ribbon=boxInGroup(0,.6,0,.15,1.05,1.04,0xffe477);
- group.add(ribbon);
-
- const ribbon2=boxInGroup(0,.6,0,1.05,1.05,.15,0xffe477);
- group.add(ribbon2);
-
- group.position.set(x,0,z);
- scene.add(group);
- gifts.push(group);
-}
-
-function boxInGroup(x,y,z,sx,sy,sz,color){
- const m=new THREE.Mesh(
-  new THREE.BoxGeometry(sx,sy,sz),material(color)
- );
- m.position.set(x,y,z);
- return m;
-}
-
-const giftPositions=[
- [-3,-7],[4,-17],[-5,13],[5,25],
- [-17,-32],[18,-8],[-22,20],[24,32],
- [0,42],[8,48]
-];
-giftPositions.forEach(p=>makeGift(p[0],p[1]));
-
-// MIKULÁS KARAKTER
+// Karakter
 const player=new THREE.Group();
+const skin=mat(0xe9b99a);
+const coat=mat(0xb72d38);
+const pants=mat(0x263e55);
+const boots=mat(0x302a29);
+
+const body=new THREE.Mesh(new THREE.CapsuleGeometry(.48,.9,5,10),coat);
+body.position.y=1.35;
+body.castShadow=true;
+player.add(body);
+
+const head=new THREE.Mesh(new THREE.SphereGeometry(.38,16,12),skin);
+head.position.y=2.25;
+head.castShadow=true;
+player.add(head);
+
+const hat=new THREE.Mesh(new THREE.ConeGeometry(.38,.85,16),red);
+hat.position.y=2.82;
+player.add(hat);
+const pom=new THREE.Mesh(new THREE.SphereGeometry(.13,12,10),white);
+pom.position.y=3.25;
+player.add(pom);
+
+const legs=[];
+for(let i=0;i<2;i++){
+ const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.17,.65,4,8),pants);
+ leg.position.set(i===0?-.22:.22,.52,0);
+ player.add(leg);
+ legs.push(leg);
+ const foot=new THREE.Mesh(new THREE.BoxGeometry(.34,.2,.48),boots);
+ foot.position.set(i===0?-.22:.22,.12,.1);
+ player.add(foot);
+}
+const arms=[];
+for(let i=0;i<2;i++){
+ const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.14,.65,4,8),coat);
+ arm.position.set(i===0?-.58:.58,1.48,0);
+ arm.rotation.z=i===0?-.15:.15;
+ player.add(arm);
+ arms.push(arm);
+}
+player.position.set(0,groundHeight(0,0),0);
 scene.add(player);
 
-function part(geometry,color,x,y,z){
- const m=new THREE.Mesh(geometry,material(color));
- m.position.set(x,y,z);
- m.castShadow=true;
- player.add(m);
- return m;
+let yaw=0,pitch=.18;
+let vertical=0,onGround=true;
+let walking=false;
+const keys={};
+let woodCount=0,stoneCount=0,giftCount=0;
+const resources=[];
+const gifts=[];
+
+function addGift(x,z){
+ const g=new THREE.Group();
+ const box=new THREE.Mesh(new THREE.BoxGeometry(.75,.65,.75),red);
+ box.castShadow=true;
+ g.add(box);
+ const ribbon=new THREE.Mesh(new THREE.BoxGeometry(.13,.7,.78),gold);
+ g.add(ribbon);
+ const ribbon2=new THREE.Mesh(new THREE.BoxGeometry(.78,.7,.13),gold);
+ g.add(ribbon2);
+ g.position.set(x,groundHeight(x,z)+.55,z);
+ scene.add(g);
+ gifts.push(g);
+}
+for(let i=0;i<13;i++){
+ let x=(Math.random()-.5)*105;
+ let z=(Math.random()-.5)*105;
+ if(Math.abs(x)<8&&Math.abs(z)<8){x+=15;}
+ addGift(x,z);
 }
 
-// Test
-part(new THREE.CylinderGeometry(.55,.7,1.3,16),
- 0xb51f34,0,1.2,0);
-
-// Fej
-part(new THREE.SphereGeometry(.47,20,20),
- 0xffc99e,0,2.2,0);
-
-// Sapka
-part(new THREE.ConeGeometry(.48,.85,16),
- 0xd9233e,0,2.85,0);
-
-// Sapka szegély
-part(new THREE.TorusGeometry(.44,.12,8,20),
- 0xffffff,0,2.57,0);
-
-// Sapka pompon
-part(new THREE.SphereGeometry(.14,12,12),
- 0xffffff,0,3.28,0);
-
-// Szakáll
-part(new THREE.SphereGeometry(.3,16,16),
- 0xffffff,0,1.95,.28);
-
-// Szemek
-part(new THREE.SphereGeometry(.055,8,8),
- 0x171717,-.16,2.27,.42);
-part(new THREE.SphereGeometry(.055,8,8),
- 0x171717,.16,2.27,.42);
-
-// Karok
-for(let side of [-1,1]){
- part(new THREE.CapsuleGeometry(.16,.65,4,8),
-  0xb51f34,side*.7,1.35,0);
- part(new THREE.SphereGeometry(.18,10,10),
-  0xffffff,side*.75,.95,0);
+// Gyűjthető fák
+for(let i=0;i<16;i++){
+ let x=(Math.random()-.5)*110;
+ let z=(Math.random()-.5)*110;
+ if(Math.abs(x)<10&&Math.abs(z)<10)continue;
+ const stump=new THREE.Mesh(new THREE.CylinderGeometry(.5,.6,.7,9),wood);
+ stump.position.set(x,groundHeight(x,z)+.35,z);
+ stump.castShadow=true;
+ scene.add(stump);
+ resources.push({mesh:stump,type:'wood'});
 }
 
-// Öv
-part(new THREE.TorusGeometry(.56,.07,8,24),
- 0x252525,0,.85,0);
-
-// Lábak
-for(let side of [-1,1]){
- part(new THREE.BoxGeometry(.4,.65,.5),
-  0x292b38,side*.28,.35,0);
-}
-
-player.position.set(0,0,12);
-
-// HÓESÉS
+// Hóesés
 const snowCount=1800;
-const snowGeometry=new THREE.BufferGeometry();
-const snowArray=new Float32Array(snowCount*3);
-
+const snowGeo=new THREE.BufferGeometry();
+const snowPositions=new Float32Array(snowCount*3);
 for(let i=0;i<snowCount;i++){
- snowArray[i*3]=(Math.random()-.5)*100;
- snowArray[i*3+1]=Math.random()*45;
- snowArray[i*3+2]=(Math.random()-.5)*100;
+ snowPositions[i*3]=(Math.random()-.5)*100;
+ snowPositions[i*3+1]=Math.random()*45;
+ snowPositions[i*3+2]=(Math.random()-.5)*100;
 }
-snowGeometry.setAttribute('position',
- new THREE.BufferAttribute(snowArray,3));
-
-const snowPoints=new THREE.Points(
- snowGeometry,
- new THREE.PointsMaterial({
-  color:0xffffff,size:.16,transparent:true,opacity:.85
- })
-);
+snowGeo.setAttribute('position',new THREE.BufferAttribute(snowPositions,3));
+const snowPoints=new THREE.Points(snowGeo,new THREE.PointsMaterial({color:0xffffff,size:.16,transparent:true,opacity:.8}));
 scene.add(snowPoints);
 
-// IRÁNYÍTÁS
-const keys={};
-let cameraAngle=0;
-let cameraHeight=5;
-let running=false;
-let score=0;
-let jumpVelocity=0;
-let jumping=false;
-let collected=new Set();
-
-document.addEventListener('keydown',e=>{
- keys[e.code]=true;
- if(e.code==='Space'&&!jumping&&running){
-  jumpVelocity=.22;
-  jumping=true;
- }
-});
-document.addEventListener('keyup',e=>{
- keys[e.code]=false;
-});
-
-let dragging=false;
-let lastX=0;
-
-canvas.addEventListener('pointerdown',e=>{
- dragging=true;lastX=e.clientX;
-});
-window.addEventListener('pointerup',()=>dragging=false);
-window.addEventListener('pointermove',e=>{
- if(dragging){
-  cameraAngle-=(e.clientX-lastX)*.006;
-  lastX=e.clientX;
- }
-});
-
-// MOBIL VEZÉRLÉS
-function holdButton(id,key){
- const b=document.getElementById(id);
- b.addEventListener('pointerdown',e=>{
-  e.preventDefault();keys[key]=true;
- });
- b.addEventListener('pointerup',()=>keys[key]=false);
- b.addEventListener('pointerleave',()=>keys[key]=false);
- b.addEventListener('pointercancel',()=>keys[key]=false);
-}
-holdButton('left','KeyA');
-holdButton('right','KeyD');
-holdButton('forward','KeyW');
-holdButton('back','KeyS');
-
-document.getElementById('jump').addEventListener('pointerdown',()=>{
- if(!jumping&&running){jumpVelocity=.22;jumping=true;}
-});
-
-// KAMERA
-function updateCamera(){
- const distance=9;
- const targetX=player.position.x-Math.sin(cameraAngle)*distance;
- const targetZ=player.position.z-Math.cos(cameraAngle)*distance;
-
- camera.position.lerp(
-  new THREE.Vector3(targetX,player.position.y+cameraHeight,targetZ),
-  .09
- );
- camera.lookAt(
-  player.position.x,
-  player.position.y+1.6,
-  player.position.z
- );
+// Fények a faluban
+for(let i=0;i<22;i++){
+ const light=new THREE.PointLight(i%2?0xffbd66:0x9bdcff,1.2,8);
+ light.position.set((Math.random()-.5)*55,3,(Math.random()-.5)*55);
+ scene.add(light);
 }
 
-// ÜZENET
-function message(text){
- const el=document.getElementById('message');
- el.textContent=text;
- setTimeout(()=>{if(el.textContent===text)el.textContent=''},2500);
-}
-
-// JÁTÉK INDÍTÁSA
-document.getElementById('start').onclick=()=>{
- document.getElementById('menu').style.display='none';
- document.getElementById('mobile').style.display='flex';
- running=true;
- message('🎁 Találd meg a 10 ajándékot!');
-};
-
-// ÚJRAINDÍTÁS
-function restart(){
- score=0;
- collected.clear();
- document.getElementById('score').textContent=score;
- gifts.forEach(g=>g.visible=true);
- player.position.set(0,0,12);
- document.getElementById('menu').style.display='flex';
- document.getElementById('mobile').style.display='none';
- running=false;
-}
-
-// ANIMÁCIÓ
 const clock=new THREE.Clock();
+const message=document.getElementById('message');
+let messageTimer;
+function notify(text){
+ message.textContent=text;
+ message.style.opacity=1;
+ clearTimeout(messageTimer);
+ messageTimer=setTimeout(()=>message.style.opacity=0,2200);
+}
+
+function updateHUD(){
+ document.getElementById('wood').textContent=woodCount;
+ document.getElementById('stone').textContent=stoneCount;
+ document.getElementById('gifts').textContent=giftCount;
+ if(giftCount>=13){
+  document.getElementById('quest').textContent='Küldetés teljesítve! 🎉';
+ }else{
+  document.getElementById('quest').textContent='Küldetés: Gyűjts 13 ajándékot!';
+ }
+}
+
+function collect(){
+ let nearest=null,best=3.5;
+ for(const r of resources){
+  if(!r.mesh.visible)continue;
+  const d=player.position.distanceTo(r.mesh.position);
+  if(d<best){best=d;nearest=r;}
+ }
+ if(nearest){
+  nearest.mesh.visible=false;
+  if(nearest.type==='wood'){woodCount+=2;notify('🪵 +2 fa!');}
+  else{stoneCount++;notify('🪨 +1 kő!');}
+  updateHUD();
+  return;
+ }
+ for(let i=0;i<gifts.length;i++){
+  if(!gifts[i].visible)continue;
+  if(player.position.distanceTo(gifts[i].position)<3.5){
+   gifts[i].visible=false;
+   giftCount++;
+   notify('🎁 Ajándékot találtál!');
+   updateHUD();
+   return;
+  }
+ }
+ notify('Menj közelebb egy fához, kőhöz vagy ajándékhoz!');
+}
+
+function buildHouse(){
+ if(woodCount<5){
+  notify('Legalább 5 fa kell a faház építéséhez!');
+  return;
+ }
+ woodCount-=5;
+ const direction=new THREE.Vector3(Math.sin(yaw),0,Math.cos(yaw));
+ const x=player.position.x+direction.x*7;
+ const z=player.position.z+direction.z*7;
+ makeHouse(x,z);
+ notify('🏡 Elkészült a faházad!');
+ updateHUD();
+}
+
+const snowAttr=snowGeo.attributes.position;
+function animateSnow(dt){
+ for(let i=0;i<snowCount;i++){
+  snowAttr.array[i*3+1]-=dt*3.2;
+  snowAttr.array[i*3]-=dt*.35;
+  if(snowAttr.array[i*3+1]<0){
+   snowAttr.array[i*3+1]=40;
+   snowAttr.array[i*3]=(Math.random()-.5)*100;
+  }
+ }
+ snowAttr.needsUpdate=true;
+}
+
+function updateCamera(){
+ const distance=7;
+ const target=new THREE.Vector3(
+ player.position.x-Math.sin(yaw)*distance*Math.cos(pitch),
+ player.position.y+2.2+Math.sin(pitch)*distance,
+ player.position.z-Math.cos(yaw)*distance*Math.cos(pitch)
+ );
+ camera.position.lerp(target,.16);
+ camera.lookAt(player.position.x,player.position.y+1.6,player.position.z);
+}
+
 function animate(){
  requestAnimationFrame(animate);
- const delta=Math.min(clock.getDelta(),.04);
- const time=clock.elapsedTime;
-
- if(running){
-  let dx=0,dz=0;
-  if(keys.KeyW||keys.ArrowUp)dz-=1;
-  if(keys.KeyS||keys.ArrowDown)dz+=1;
-  if(keys.KeyA||keys.ArrowLeft)dx-=1;
-  if(keys.KeyD||keys.ArrowRight)dx+=1;
-
-  if(dx||dz){
-   const length=Math.sqrt(dx*dx+dz*dz);
+ const dt=Math.min(clock.getDelta(),.05);
+ animateSnow(dt);
+ if(document.getElementById('hud').style.display==='block'){
+  const forward=(keys.KeyW?1:0)-(keys.KeyS?1:0);
+  const side=(keys.KeyD?1:0)-(keys.KeyA?1:0);
+  const moving=forward!==0||side!==0;
+  walking=moving;
+  if(moving){
+   const fx=Math.sin(yaw),fz=Math.cos(yaw);
+   const rx=Math.cos(yaw),rz=-Math.sin(yaw);
+   let dx=fx*forward+rx*side;
+   let dz=fz*forward+rz*side;
+   const length=Math.hypot(dx,dz);
    dx/=length;dz/=length;
-
-   const angle=cameraAngle;
-   const moveX=dx*Math.cos(angle)+dz*Math.sin(angle);
-   const moveZ=-dx*Math.sin(angle)+dz*Math.cos(angle);
-
-   player.position.x+=moveX*8*delta;
-   player.position.z+=moveZ*8*delta;
-   player.rotation.y=Math.atan2(moveX,moveZ);
+   player.position.x+=dx*dt*7;
+   player.position.z+=dz*dt*7;
+   player.rotation.y=Math.atan2(dx,dz);
+   legs[0].rotation.x=Math.sin(performance.now()*.012)*.55;
+   legs[1].rotation.x=-legs[0].rotation.x;
+   arms[0].rotation.x=-legs[0].rotation.x*.6;
+   arms[1].rotation.x=-legs[1].rotation.x*.6;
+  }else{
+   legs.forEach(l=>l.rotation.x=0);
+   arms.forEach(a=>a.rotation.x=0);
   }
-
-  player.position.x=THREE.MathUtils.clamp(player.position.x,-42,42);
-  player.position.z=THREE.MathUtils.clamp(player.position.z,-48,55);
-
-  if(jumping){
-   player.position.y+=jumpVelocity;
-   jumpVelocity-=.012;
-   if(player.position.y<=0){
-    player.position.y=0;
-    jumping=false;
-    jumpVelocity=0;
-   }
+  vertical-=dt*19;
+  player.position.y+=vertical*dt;
+  const floor=groundHeight(player.position.x,player.position.z);
+  if(player.position.y<floor){
+   player.position.y=floor;
+   vertical=0;
+   onGround=true;
   }
-
-  // Ajándékok gyűjtése
-  gifts.forEach((g,i)=>{
-   g.rotation.y+=delta*1.5;
-   g.position.y=.12+Math.sin(time*2+i)*.15;
-
-   if(g.visible&&player.position.distanceTo(g.position)<1.8){
-    g.visible=false;
-    collected.add(i);
-    score++;
-    document.getElementById('score').textContent=score;
-    message('🎁 Szuper! Megtaláltál egy ajándékot!');
-
-    if(score>=10){
-     running=false;
-     message('🏆 MEGMENTETTED A KARÁCSONYT!');
-     setTimeout(()=>{
-      document.getElementById('menu').style.display='flex';
-      document.querySelector('#menuBox h1').textContent='🏆 GYŐZELEM!';
-      document.querySelector('#menuBox p').textContent=
-       'Gratulálunk! Megmentetted a karácsonyt!';
-      document.getElementById('start').textContent='ÚJ JÁTÉK';
-      document.getElementById('start').onclick=()=>{
-       document.querySelector('#menuBox h1').textContent=
-        '🎅 CHRISTMAS ADVENTURE 3D';
-       document.querySelector('#menuBox p').textContent=
-        'Üdvözöl a varázslatos karácsonyi világ!';
-       document.getElementById('start').textContent='▶ JÁTÉK INDÍTÁSA';
-       document.getElementById('start').onclick=()=>{
-        restart();score=0;collected.clear();
-        document.getElementById('score').textContent=0;
-        gifts.forEach(g=>g.visible=true);
-        running=true;
-        document.getElementById('menu').style.display='none';
-        document.getElementById('mobile').style.display='flex';
-       };
-       restart();
-      };
-     },1200);
-    }
-   }
-  });
+  updateCamera();
  }
-
- // Hó mozgatása
- const positions=snowGeometry.attributes.position;
- for(let i=0;i<snowCount;i++){
-  positions.array[i*3+1]-=delta*5;
-  positions.array[i*3]+=Math.sin(time+i)*delta*.4;
-  if(positions.array[i*3+1]<0){
-   positions.array[i*3+1]=45;
-  }
- }
- positions.needsUpdate=true;
-
- // Fények
- sun.position.x=Math.sin(time*.04)*20-20;
-
- // Kamera
- updateCamera();
-
  renderer.render(scene,camera);
 }
 animate();
 
-// Átméretezés
-window.addEventListener('resize',()=>{
- camera.aspect=window.innerWidth/window.innerHeight;
- camera.updateProjectionMatrix();
- renderer.setSize(window.innerWidth,window.innerHeight);
+document.getElementById('start').addEventListener('click',()=>{
+ document.getElementById('menu').style.display='none';
+ document.getElementById('hud').style.display='block';
+ renderer.domElement.requestPointerLock?.();
+ notify('Üdv a karácsonyi világban! Gyűjts ajándékokat!');
 });
+
+document.addEventListener('pointerlockchange',()=>{
+ if(document.pointerLockElement!==renderer.domElement&&
+ document.getElementById('hud').style.display==='block'){
+  notify('Kattints a játékra, hogy újra körbenézhess!');
+ }
+});
+
+document.addEventListener('mousemove',e=>{
+ if(document.pointerLockElement===renderer.domElement){
+  yaw-=e.movementX*.0025;
+  pitch=Math.max(-.25,Math.min(.8,pitch+e.movementY*.002));
+ }
+});
+
+document.addEventListener('keydown',e=>{
+ keys[e.code]=true;
+ if(e.code==='Space'&&onGround&&document.getElementById('hud').style.display==='block'){
+  vertical=8.5;
+  onGround=false;
+ }
+ if(e.code==='KeyE'&&!e.repeat)collect();
+ if(e.code==='KeyB'&&!e.repeat)buildHouse();
+});
+document.addEventListener('keyup',e=>keys[e.code]=false);
+
+renderer.domElement.addEventListener('click',()=>{
+ if(document.getElementById('hud').style.display==='block'&&
+ document.pointerLockElement!==renderer.domElement){
+  renderer.domElement.requestPointerLock?.();
+ }
+});
+
+addEventListener('resize',()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+});
+updateHUD();
 </script>
 </body>
 </html>
